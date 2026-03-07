@@ -14,7 +14,7 @@ public class StorageService {
     private final Map<UUID, Article> articles = new HashMap<>();
 
     public StorageService() {
-        // Инициализируем данные (обязательно с ценой для корзины!)
+
         UUID id1 = UUID.randomUUID();
         products.put(id1, new SimpleProduct(id1, "Кроссовки", 5000));
 
@@ -33,7 +33,7 @@ public class StorageService {
         return articles.values();
     }
 
-    // Тот самый метод, который просил SearchService
+
     public Collection<Searchable> getAllSearchable() {
         List<Searchable> all = new ArrayList<>();
         all.addAll(products.values());
@@ -41,7 +41,7 @@ public class StorageService {
         return all;
     }
 
-    // Метод для работы корзины (Шаг 2 новой домашки)
+
     public Optional<Product> getProductById(UUID id) {
         return Optional.ofNullable(products.get(id));
     }
