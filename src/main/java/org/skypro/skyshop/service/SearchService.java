@@ -16,8 +16,8 @@ public class SearchService {
 
     public Collection<SearchResult> search(String query) {
         return storageService.getAllProducts().stream()
-                .filter(product -> product.getName().toLowerCase().contains(query.toLowerCase())) // Ищем без учета регистра
-                .map(SearchResult::fromSearchable) // Превращаем продукт в результат поиска
+                .filter(product -> product.getName().toLowerCase().contains(query.toLowerCase()))
+                .map(SearchResult::fromSearchable)
                 .collect(Collectors.toList());
     }
 }
