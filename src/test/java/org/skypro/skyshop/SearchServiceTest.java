@@ -22,7 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-// [НОВОЕ] Эта аннотация убирает ошибку UnnecessaryStubbingException
+
 @MockitoSettings(strictness = Strictness.LENIENT)
 public class SearchServiceTest {
 

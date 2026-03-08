@@ -43,7 +43,7 @@ public class BasketServiceTest {
     @Test
     void addProduct_ShouldCallBasket_WhenProductExists() {
         UUID id = UUID.randomUUID();
-        // Используем один и тот же ID для продукта и для запроса
+
         Product product = new SimpleProduct(id, "TestProduct", 100);
         when(storageService.getProductById(id)).thenReturn(Optional.of(product));
 
@@ -67,9 +67,9 @@ public class BasketServiceTest {
         UUID id = UUID.randomUUID();
         Product product = new SimpleProduct(id, "TestProduct", 150);
 
-        // Корзина говорит, что у нас лежит 2 штуки товара с этим ID
+
         when(productBasket.getProducts()).thenReturn(Map.of(id, 2));
-        // Склад возвращает сам товар по этому ID
+
         when(storageService.getProductById(id)).thenReturn(Optional.of(product));
 
         var result = basketService.getUserBasket();
