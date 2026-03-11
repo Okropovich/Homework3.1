@@ -1,6 +1,5 @@
 package org.skypro.skyshop.model.product;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.skypro.skyshop.model.search.Searchable;
 import java.util.UUID;
 
@@ -15,15 +14,12 @@ public abstract class Product implements Searchable {
 
     @Override
     public UUID getId() { return id; }
+
+    @Override
     public String getName() { return name; }
 
+    @Override
+    public String getContentType() { return "PRODUCT"; }
+
     public abstract int getPrice();
-
-    @Override
-    @JsonIgnore
-    public abstract String getSearchTerm();
-
-    @Override
-    @JsonIgnore
-    public abstract String getContentType();
 }

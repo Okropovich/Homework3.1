@@ -1,10 +1,12 @@
 package org.skypro.skyshop.service;
 
-import org.skypro.skyshop.model.basket.*;
 import org.springframework.stereotype.Service;
-import java.util.*;
-import java.util.stream.Collectors;
+import org.skypro.skyshop.model.basket.ProductBasket;
+import org.skypro.skyshop.model.basket.UserBasket;
 import org.skypro.skyshop.exception.NoSuchProductException;
+import java.util.UUID;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class BasketService {
@@ -17,21 +19,17 @@ public class BasketService {
     }
 
     public void addProduct(UUID id) {
-
-        storageService.getProductById(id)
-                .orElseThrow(() -> new NoSuchProductException("Товар с id " + id + " не найден"));
-
+        if (storageService.getProductById(id).isEmpty()) {
+            throw new NoSuchProductException("Продукт не найден");
+        }
         productBasket.addProduct(id);
     }
 
     public UserBasket getUserBasket() {
-        List<BasketItem> items = productBasket.getProducts().entrySet().stream()
-                .map(entry -> {
-
-                    var product = storageService.getProductById(entry.getKey())
-                            .orElseThrow(() -> new NoSuchProductException("Товар не найден при формировании корзины"));
-                    return new BasketItem(product, entry.getValue());
-                })
+        List<UserBasket.BasketItem> items = productBasket.getProducts().entrySet().stream()
+                .map(entry -> storageService.getProductById(entry.getKey())
+                        .map(product -> new UserBasket.BasketItem(product, entry.getValue()))
+                        .orElseThrow())
                 .collect(Collectors.toList());
         return new UserBasket(items);
     }

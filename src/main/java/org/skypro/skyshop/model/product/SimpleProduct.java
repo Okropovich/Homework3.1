@@ -12,10 +12,4 @@ public class SimpleProduct extends Product {
 
     @Override
     public int getPrice() { return price; }
-
-    @Override
-    public String getSearchTerm() { return getName(); }
-
-    @Override
-    public String getContentType() { return "PRODUCT"; }
 }
